@@ -29,7 +29,7 @@ const html=(privacy)=>`<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${privacy?"Privacy Policy | ARKAX Engineering":title}</title>
 <meta name="description" content="${description}"><link rel="canonical" href="${prod}${privacy?"/privacy/":"/"}">
 <meta property="og:title" content="ARKAX Engineering"><meta property="og:description" content="Structured Protection through Precise Engineering."><meta property="og:type" content="website"><meta property="og:url" content="${prod}${privacy?"/privacy/":"/"}"><meta property="og:image" content="${prod}/og-arkax.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="/favicon.ico?v=arkax-wordmark1"><link rel="icon" type="image/png" sizes="64x64" href="/arkax-wordmark-tab.png"><link rel="stylesheet" href="${stylesheet}"><script defer src="${js}"></script></head>
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="/favicon.ico?v=arkax-wordmark2"><link rel="icon" type="image/png" sizes="64x64" href="/arkax-wordmark-tab.png?v=2"><link rel="stylesheet" href="${stylesheet}"><script defer src="${js}"></script></head>
 <body><div id="arkax-root">${server.render(privacy)}</div></body></html>
 `;
 await writeFile(path.join(root,"index.html"),html(false));
