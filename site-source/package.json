@@ -1,0 +1,1 @@
+{"name":"arkax-porkbun","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test tests.mjs"},"dependencies":{"react":"19.2.6","react-dom":"19.2.6"},"devDependencies":{"esbuild":"0.28.0","jsdom":"27.0.1"}}

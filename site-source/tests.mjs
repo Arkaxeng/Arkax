@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFile, stat } from "node:fs/promises";
+import path from "node:path";
+import { JSDOM } from "jsdom";
+
+const dir=path.resolve(process.env.ARKAX_WEB_ROOT || "..");
+const index=await readFile(path.join(dir,"index.html"),"utf8");
+const privacy=await readFile(path.join(dir,"privacy/index.html"),"utf8");
+const js=index.match(/<script defer src="([^"]+)"/)[1];
+const css=index.match(/<link rel="stylesheet" href="([^"]+)"/)[1];
+const script=await readFile(path.join(dir,js),"utf8");
+const pause=()=>new Promise(resolve=>setTimeout(resolve,60));
+async function page(doc, url, fetchFn){
+  const dom=new JSDOM(doc,{url,runScripts:"outside-only",pretendToBeVisual:true});
+  const w=dom.window;
+  w.IntersectionObserver=class{observe(){} disconnect(){}};
+  w.Request=globalThis.Request; w.Response=globalThis.Response;
+  w.fetch=fetchFn??(()=>{throw new Error("Unexpected network request")});
+  const errors=[];
+  w.addEventListener("error",e=>errors.push(e.error));
+  const prev=w.console.error;
+  w.console.error=(...args)=>{errors.push(...args);prev(...args)};
+  w.eval(script); await pause();
+  assert.deepEqual(errors,[]);
+  return {dom,w,d:w.document,errors};
+}
+test("renders public HTML and all local images resolve",async()=>{
+  assert.match(index,/Structured protection/);
+  assert.match(index,/Request a Quote/);
+  assert.match(privacy,/Privacy Policy/);
+  assert.doesNotMatch(index,/chatgpt\.site|codex-preview/);
+  const styles=await readFile(path.join(dir,css),"utf8");
+  for(const part of [index,privacy,styles]){
+    for(const [,url] of part.matchAll(/(\/[a-z0-9/-]+\.(?:png|svg|webp|jpg))/gi)){
+      if(!url.startsWith("//")) assert.ok((await stat(path.join(dir,url))).isFile(),url);
+    }
+  }
+});
+test("switches languages, opens the index and closes it on navigation",async()=>{
+  const {dom,d,errors}=await page(index,"https://arkaxeng.com/");
+  const indexButton=d.querySelector(".hamburger");
+  indexButton.click(); await pause();
+  assert.equal(indexButton.getAttribute("aria-expanded"),"true");
+  const es=[...d.querySelectorAll(".language button")].find(x=>x.textContent==="ES");
+  es.click(); await pause();
+  assert.match(d.querySelector("h1").textContent,/Protección estructural/);
+  assert.equal(d.documentElement.lang,"es");
+  d.querySelector('nav a[href="#services"]').click(); await pause();
+  assert.equal(indexButton.getAttribute("aria-expanded"),"false");
+  assert.match(d.querySelector("form .consent a").href,/\/privacy\/\?lang=es$/);
+  assert.deepEqual(errors,[]);
+  dom.window.close();
+});
+test("loads Spanish privacy page via the public pathname",async()=>{
+  const {dom,d,errors}=await page(privacy,"https://arkaxeng.com/privacy/?lang=es");
+  assert.equal(d.querySelector("h1").textContent,"Política de Privacidad");
+  assert.deepEqual(errors,[]);
+  dom.window.close();
+});
+test("contact form keeps current provider, shows errors and resets only on success",async()=>{
+  const calls=[];
+  const {dom,w,d}=await page(index,"https://arkaxeng.com/",async (url,req)=>{
+    calls.push([url,JSON.parse(req.body)]);
+    return {ok:calls.length===2,json:async()=>({success:calls.length===2})};
+  });
+  const form=d.querySelector(".inquiry-form");
+  form.elements.name.value="Test (mock)";
+  form.elements.email.value="mock@example.com";
+  form.elements.phone.value="(555) 000-0000";
+  form.elements.city.value="Miami";
+  form.elements.type.selectedIndex=1;
+  form.elements.message.value="Simulated test only.";
+  form.elements.consent.checked=true;
+  assert.equal(form.checkValidity(),true);
+  form.dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true})); await pause();
+  assert.match(form.querySelector("[role=status]").textContent,/couldn’t send/);
+  assert.equal(form.elements.message.value,"Simulated test only.");
+  form.dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true})); await pause();
+  assert.match(form.querySelector("[role=status]").textContent,/was sent/);
+  assert.equal(form.elements.message.value,"");
+  assert.equal(calls.length,2);
+  assert.equal(calls[0][0],"https://api.web3forms.com/submit");
+  assert.equal(calls[0][1].email,"mock@example.com");
+  assert.equal(calls[0][1].consent,"Yes");
+  dom.window.close();
+});
