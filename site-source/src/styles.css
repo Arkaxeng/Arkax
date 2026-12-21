@@ -356,3 +356,14 @@ footer .brand-full>img{height:50px}
 }
 
 .inquiry-status{margin:12px 0 0}.inquiry-status:empty{display:none}.inquiry-form .button:disabled{opacity:.68;cursor:wait}
+
+/* Keep the inquiry wordmark's right edge fixed; let the extra width grow into the left gutter. */
+.quote-symbol{justify-self:end;width:clamp(74px,calc((100vw - 1220px) / 2 + 42px),176px);margin-inline-end:26px;opacity:1}
+.quote-symbol .brand-full,.quote-symbol .brand-full>img{display:block;width:100%;height:auto}
+.quote-symbol .brand-full>img{filter:brightness(0) invert(1)}
+@media(max-width:980px){
+  .quote-symbol{width:68px;margin-inline-end:6px}
+}
+@media(max-width:640px){
+  .quote-symbol{display:block;justify-self:start;width:130px;margin-inline-end:0}
+}
