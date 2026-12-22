@@ -438,3 +438,14 @@ html[lang="es"] .services .service-side-label span{--rail-split:47%}
  .services .service-side-label span{font-size:clamp(1.7rem,9.6vw,2.5rem);line-height:1;letter-spacing:0;font-weight:650}
  html[lang="es"] .services .service-side-label span{font-size:clamp(1.35rem,7.1vw,2.15rem)}
 }
+
+/* Phones: let the opening content determine its height instead of cropping at the viewport. */
+@media(max-width:640px){
+ .hero{height:auto;min-height:100vh;min-height:100svh;align-items:flex-start}
+ .hero-content{flex:0 0 auto;min-width:0;padding-bottom:max(90px,calc(76px + env(safe-area-inset-bottom,0px)))}
+ .hero-actions{max-width:100%}
+ .hero-actions .button{white-space:normal;text-align:center}
+ .services .service-chapter-number,.services .service-side-label{display:none}
+ .services .services-shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "cards";row-gap:28px}
+ #services.section{padding-top:64px}
+}
