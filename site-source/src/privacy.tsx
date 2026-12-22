@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import SiteFooter from "./site-footer";
 
 type Lang = "en" | "es";
 
@@ -59,5 +60,6 @@ export default function PrivacyPage(){
       {t.sections.map(([heading,body])=><section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}
       <a className="button legal-return" href="/">← {t.home}</a>
     </article>
+    <SiteFooter lang={lang}/>
   </main>
 }

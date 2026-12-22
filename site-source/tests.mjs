@@ -85,3 +85,31 @@ test("contact form keeps current provider, shows errors and resets only on succe
   assert.equal(calls[0][1].consent,"Yes");
   dom.window.close();
 });
+
+test("optional inquiry details toggle without clearing checked fields",async()=>{
+  const {dom,d,errors}=await page(index,"https://arkaxeng.com/");
+  const form=d.querySelector(".inquiry-form"), btn=form.querySelector(".mobile-info-toggle"), info=form.querySelector("#available-project-info");
+  assert.equal(btn.type,"button");
+  assert.equal(btn.getAttribute("aria-expanded"),"false");
+  btn.click(); await pause();
+  assert.equal(btn.getAttribute("aria-expanded"),"true");
+  assert.ok(info.classList.contains("mobile-info-open"));
+  const opt=info.querySelector('input[type="checkbox"]');
+  opt.click(); btn.click(); await pause();
+  assert.equal(btn.getAttribute("aria-expanded"),"false");
+  assert.ok(!info.classList.contains("mobile-info-open"));
+  assert.equal(opt.checked,true);
+  assert.ok(new dom.window.FormData(form).getAll("available").includes(opt.value));
+  assert.deepEqual(errors,[]); dom.window.close();
+});
+test("both pages include the official social profiles and bilingual sitemap",async()=>{
+  const urls=["https://www.linkedin.com/company/arkaxengineering/","https://www.facebook.com/ArkaxEngineerig","https://www.instagram.com/arkaxeng/"];
+  for(const [doc,url] of [[index,"https://arkaxeng.com/?lang=es"],[privacy,"https://arkaxeng.com/privacy/?lang=es"]]){
+    const {dom,d,errors}=await page(doc,url); const footer=d.querySelector(".arkax-footer");
+    assert.ok(footer);
+    assert.deepEqual([...footer.querySelectorAll(".arkax-social a")].map(a=>a.getAttribute("href")),urls);
+    assert.ok(footer.querySelector(".arkax-footer-nav ul").textContent.includes("Servicios"));
+    assert.ok(footer.querySelector('a[href="/privacy/?lang=es"]'));
+    assert.deepEqual(errors,[]); dom.window.close();
+  }
+});
