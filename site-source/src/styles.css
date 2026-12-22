@@ -383,7 +383,6 @@ footer .brand-full>img{height:50px}
 .services .service-side-label span{writing-mode:vertical-rl;transform:rotate(180deg);text-transform:uppercase;white-space:nowrap;font-size:clamp(2rem,4vw,3.45rem);font-weight:550;letter-spacing:.06em;line-height:1}
 .services .all-services{grid-area:cards;min-width:0}
 .services .peel{display:none!important}
-@media(min-width:981px){.services .primary-services .flip-card{height:clamp(276px,29vw,390px)}.services .specialty-services .flip-card{height:clamp(258px,26vw,350px)}}
 @media(max-width:980px){
  .services .services-shell{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"number label" "heading heading" "cards cards";column-gap:14px;row-gap:26px}
  .services .service-heading{width:100%;justify-self:start}
@@ -397,3 +396,39 @@ footer .brand-full>img{height:50px}
  .services .service-chapter-number span{width:40px;height:40px;font-size:1.45rem}
  .services .service-side-label span{font-size:1rem;letter-spacing:.05em}
 }
+
+/* Full-width cards and a typography-only chapter marker in the existing gutter. */
+.services .service-side-label span{
+ --rail-split:30%;color:var(--navy);font-weight:650;letter-spacing:.045em;
+ background:linear-gradient(180deg,var(--navy) 0 var(--rail-split),var(--orange) var(--rail-split) 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+}
+html[lang="es"] .services .service-side-label span{--rail-split:47%}
+@media(min-width:1280px){
+ .services .services-shell{display:block;position:relative;--rail-gutter:calc((100vw - 100%)/2)}
+ .services .service-heading{width:min(100%,850px);margin:0 auto 42px}
+ .services .service-chapter-number{position:absolute;left:calc(-1 * var(--rail-gutter));top:4px;width:var(--rail-gutter);display:flex;justify-content:center}
+ .services .service-chapter-number span{width:clamp(26px,calc((100vw - 1220px)/2 - 13px),72px);height:clamp(26px,calc((100vw - 1220px)/2 - 13px),72px);font-size:clamp(1.1rem,calc((100vw - 1220px)/3 - 7px),2.75rem)}
+ .services .service-side-label{position:absolute;left:calc(-1 * var(--rail-gutter));width:var(--rail-gutter);top:142px;bottom:0;display:flex;justify-content:center;align-items:center}
+ .services .service-side-label span{font-size:clamp(20px,calc((100vw - 1220px)/2 - 15px),54px);writing-mode:vertical-rl;transform:rotate(180deg)}
+ .services .all-services{width:100%;min-width:0}
+ .motion-ready .services .service-side-label.is-visible{animation:none}
+ .motion-ready .services .service-side-label.is-visible span{animation:arkax-rail-reveal 1.15s cubic-bezier(.2,.76,.22,1) both}
+}
+@keyframes arkax-rail-reveal{
+ from{opacity:0;clip-path:inset(0 0 100% 0);transform:rotate(180deg) translateY(-18px)}
+ to{opacity:1;clip-path:inset(0 0 0 0);transform:rotate(180deg) translateY(0)}
+}
+@media(max-width:1279px){
+ .services .services-shell{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"number label" "heading heading" "cards cards";column-gap:14px;row-gap:26px}
+ .services .service-heading{width:100%;justify-self:start}
+ .services .service-chapter-number span{width:48px;height:48px;font-size:1.75rem}
+ .services .service-side-label{justify-content:flex-start}
+ .services .service-side-label span{writing-mode:horizontal-tb;transform:none;white-space:normal;font-size:1.2rem;letter-spacing:.05em;background-image:linear-gradient(90deg,var(--navy) 0 var(--rail-split),var(--orange) var(--rail-split) 100%)}
+}
+@media(max-width:640px){
+ .services .services-shell{row-gap:23px}
+ .services .service-chapter-number span{width:40px;height:40px;font-size:1.45rem}
+ .services .service-side-label span{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){.motion-ready .services .service-side-label.is-visible span{animation:none}}
