@@ -432,3 +432,9 @@ html[lang="es"] .services .service-side-label span{--rail-split:47%}
  .services .service-side-label span{font-size:1rem}
 }
 @media(prefers-reduced-motion:reduce){.motion-ready .services .service-side-label.is-visible span{animation:none}}
+
+/* The mobile chapter title should visually match the diameter of its circle. */
+@media(max-width:640px){
+ .services .service-side-label span{font-size:clamp(1.7rem,9.6vw,2.5rem);line-height:1;letter-spacing:0;font-weight:650}
+ html[lang="es"] .services .service-side-label span{font-size:clamp(1.35rem,7.1vw,2.15rem)}
+}
