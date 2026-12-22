@@ -367,3 +367,13 @@ footer .brand-full>img{height:50px}
 @media(max-width:640px){
   .quote-symbol{display:block;justify-self:start;width:130px;margin-inline-end:0}
 }
+
+/* Services: a single heading with its chapter badge aligned to the first line. */
+.chapter>.load-line{display:none}
+.services .service-heading{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:20px;align-items:start}
+.services .service-chapter-number{margin:12px 0 0;gap:0}
+.services .service-chapter-number:after{display:none}
+.services .service-heading h2{max-width:900px;margin:0}
+@media(min-width:1400px){.services .service-heading{display:block}.services .service-chapter-number{position:absolute;left:-82px;top:0;margin-top:12px}}
+@media(max-width:980px){.services .service-heading{grid-template-columns:44px minmax(0,1fr);column-gap:14px}.services .service-chapter-number{margin-top:5px}.services .service-chapter-number span{width:44px;height:44px}}
+@media(max-width:640px){.services .service-heading{grid-template-columns:40px minmax(0,1fr);column-gap:12px}.services .service-chapter-number{margin-top:4px}.services .service-chapter-number span{width:40px;height:40px;font-size:.85rem}}
