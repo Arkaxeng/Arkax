@@ -113,3 +113,19 @@ test("both pages include the official social profiles and bilingual sitemap",asy
     assert.deepEqual(errors,[]); dom.window.close();
   }
 });
+
+test("public contact routes use the inquiry form and do not expose the owner phone",async()=>{
+  for(const [doc,url,home] of [[index,"https://arkaxeng.com/",true],[index,"https://arkaxeng.com/?lang=es",true],[privacy,"https://arkaxeng.com/privacy/",false],[privacy,"https://arkaxeng.com/privacy/?lang=es",false]]){
+    const {dom,d}=await page(doc,url);
+    assert.equal(d.querySelector('a[href^="tel:"]'),null);
+    assert.doesNotMatch(d.body.textContent,/823-4172/);
+    const link=d.querySelector(".arkax-footer-contact > a");
+    const expected=home?"#contact":"/?lang="+(url.includes("lang=es")?"es":"en")+"#contact";
+    assert.equal(link.getAttribute("href"),expected);
+    if(home){
+      assert.ok(d.querySelector("#contact form.inquiry-form input[name=phone]"));
+      assert.equal(d.querySelector('a[href^="mailto:"]'),null);
+    }
+    dom.window.close();
+  }
+});

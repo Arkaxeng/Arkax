@@ -33,8 +33,7 @@ export default function SiteFooter({lang,onHome=false}:{lang:Lang,onHome?:boolea
    </nav>
    <div className="arkax-footer-contact">
     <h2>{en?"Get in touch":"Contáctanos"}</h2>
-    <a href="tel:+17868234172">(786) 823-4172</a>
-    <a href="mailto:dariel.fuentes@arkaxeng.com">dariel.fuentes@arkaxeng.com</a>
+    <a href={sectionLink("contact")}>{en?"Send a project inquiry":"Enviar una consulta"}</a>
     <div className="arkax-social" aria-label={en?"Social media":"Redes sociales"}>{social.map(([network,url])=><a key={network} href={url} aria-label={network} title={network} target="_blank" rel="noopener noreferrer"><SocialIcon network={network}/></a>)}</div>
    </div>
   </div>

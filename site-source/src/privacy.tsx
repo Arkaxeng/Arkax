@@ -22,7 +22,7 @@ const policy = {
       ["9. Children’s Privacy", "This website and ARKAX Engineering’s services are intended for adults and businesses. We do not knowingly collect personal information from children under 13 through this website. If you believe a child has provided personal information, please contact us so that we can review and address the matter."],
       ["10. Third-Party Links", "The website may include links to third-party websites or services. ARKAX Engineering is not responsible for the privacy, security, or content practices of those third parties. We encourage you to review their privacy notices before providing information."],
       ["11. Changes to This Policy", "We may update this Privacy Policy to reflect changes in our practices, services, technology, or legal obligations. The revised policy will be posted on this page with an updated effective date. Your continued use of the website after an update is subject to the revised policy."],
-      ["12. Contact Us", "Questions or requests concerning this Privacy Policy may be sent to ARKAX Engineering LLC, Miami Gardens, Florida, by email at dariel.fuentes@arkaxeng.com or by telephone at (786) 823-4172."]
+      ["12. Contact Us", "Questions or requests concerning this Privacy Policy may be sent to ARKAX Engineering LLC, Miami Gardens, Florida, by email at dariel.fuentes@arkaxeng.com."]
     ],
     home: "Return to website", language: "Español"
   },
@@ -42,7 +42,7 @@ const policy = {
       ["9. Privacidad de menores", "Este sitio y los servicios de ARKAX Engineering están dirigidos a adultos y empresas. No recopilamos conscientemente información personal de menores de 13 años mediante este sitio. Si considera que un menor proporcionó información, contáctenos para que podamos revisar y atender la situación."],
       ["10. Enlaces de terceros", "El sitio puede incluir enlaces a sitios o servicios de terceros. ARKAX Engineering no es responsable por sus prácticas de privacidad, seguridad o contenido. Recomendamos revisar sus avisos de privacidad antes de proporcionar información."],
       ["11. Cambios a esta política", "Podemos actualizar esta Política para reflejar cambios en nuestras prácticas, servicios, tecnología u obligaciones legales. La versión revisada se publicará en esta página con una nueva fecha de vigencia. El uso continuado del sitio después de una actualización estará sujeto a la política revisada."],
-      ["12. Contacto", "Las preguntas o solicitudes relacionadas con esta Política pueden dirigirse a ARKAX Engineering LLC, Miami Gardens, Florida, por correo electrónico a dariel.fuentes@arkaxeng.com o por teléfono al (786) 823-4172."]
+      ["12. Contacto", "Las preguntas o solicitudes relacionadas con esta Política pueden dirigirse a ARKAX Engineering LLC, Miami Gardens, Florida, por correo electrónico a dariel.fuentes@arkaxeng.com."]
     ],
     home: "Volver al sitio", language: "English"
   }
