@@ -368,12 +368,32 @@ footer .brand-full>img{height:50px}
   .quote-symbol{display:block;justify-self:start;width:130px;margin-inline-end:0}
 }
 
-/* Services: a single heading with its chapter badge aligned to the first line. */
+/* Service chapter rail; the site's existing shell width remains unchanged. */
 .chapter>.load-line{display:none}
-.services .service-heading{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:20px;align-items:start}
-.services .service-chapter-number{margin:12px 0 0;gap:0}
-.services .service-chapter-number:after{display:none}
-.services .service-heading h2{max-width:900px;margin:0}
-@media(min-width:1400px){.services .service-heading{display:block}.services .service-chapter-number{position:absolute;left:-82px;top:0;margin-top:12px}}
-@media(max-width:980px){.services .service-heading{grid-template-columns:44px minmax(0,1fr);column-gap:14px}.services .service-chapter-number{margin-top:5px}.services .service-chapter-number span{width:44px;height:44px}}
-@media(max-width:640px){.services .service-heading{grid-template-columns:40px minmax(0,1fr);column-gap:12px}.services .service-chapter-number{margin-top:4px}.services .service-chapter-number span{width:40px;height:40px;font-size:.85rem}}
+.services .services-shell{
+ display:grid;grid-template-columns:clamp(76px,8vw,108px) minmax(0,1fr);
+ grid-template-areas:"number heading" "label cards";
+ column-gap:clamp(16px,3vw,46px);row-gap:38px;align-items:center
+}
+.services .service-chapter-number{grid-area:number;justify-self:center;margin:0}
+.services .service-chapter-number span{display:grid;place-items:center;width:76px;height:76px;border:2px solid var(--navy);border-radius:50%;color:var(--orange);font-size:3rem;line-height:1;font-weight:650;font-variant-numeric:tabular-nums}
+.services .service-heading{grid-area:heading;display:block;width:min(100%,850px);justify-self:center;min-width:0;margin:0}
+.services .service-heading h2{max-width:850px;font-size:clamp(2.75rem,4.25vw,4.55rem);margin:0;line-height:1.02}
+.services .service-side-label{grid-area:label;align-self:stretch;display:flex;justify-content:center;align-items:center;color:var(--navy);min-height:0}
+.services .service-side-label span{writing-mode:vertical-rl;transform:rotate(180deg);text-transform:uppercase;white-space:nowrap;font-size:clamp(2rem,4vw,3.45rem);font-weight:550;letter-spacing:.06em;line-height:1}
+.services .all-services{grid-area:cards;min-width:0}
+.services .peel{display:none!important}
+@media(min-width:981px){.services .primary-services .flip-card{height:clamp(276px,29vw,390px)}.services .specialty-services .flip-card{height:clamp(258px,26vw,350px)}}
+@media(max-width:980px){
+ .services .services-shell{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"number label" "heading heading" "cards cards";column-gap:14px;row-gap:26px}
+ .services .service-heading{width:100%;justify-self:start}
+ .services .service-side-label{justify-content:flex-start;align-items:center}
+ .services .service-side-label span{writing-mode:horizontal-tb;transform:none;font-size:1.2rem;font-weight:750;white-space:normal}
+ .services .service-chapter-number span{width:48px;height:48px;font-size:1.75rem}
+}
+@media(max-width:640px){
+ .services .services-shell{row-gap:23px}
+ .services .service-heading h2{font-size:clamp(2.15rem,8.2vw,3.1rem)}
+ .services .service-chapter-number span{width:40px;height:40px;font-size:1.45rem}
+ .services .service-side-label span{font-size:1rem;letter-spacing:.05em}
+}
