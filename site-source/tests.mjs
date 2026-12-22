@@ -129,3 +129,18 @@ test("public contact routes use the inquiry form and do not expose the owner pho
     dom.window.close();
   }
 });
+
+test("section titles, menu and service cards are free of decorative numbers",async()=>{
+  for(const lang of ["en","es"]){
+    const {dom,d}=await page(index,"https://arkaxeng.com/?lang="+lang);
+    assert.equal(d.querySelectorAll(".chapter-label,.service-chapter-number,.service-side-label,.hero .eyebrow").length,0);
+    assert.equal(d.querySelectorAll("header nav a span,.flip-face>span,.exp-list article>span,.values article>span,.process-grid article>span").length,0);
+    assert.equal(d.querySelectorAll("#services .flip-card").length,8);
+    assert.equal(d.querySelectorAll(".process-grid article").length,4);
+    for(const id of ["services","experience","about","process","contact"]){
+      assert.ok(d.querySelector("#"+id+" h2").textContent.trim());
+      assert.ok(d.querySelector('header nav a[href="#'+id+'"]'));
+    }
+    dom.window.close();
+  }
+});
