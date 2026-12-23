@@ -454,35 +454,43 @@ footer .brand-full>img{height:50px}
  .services .flip-front h3,.services .flip-back h3{font-size:clamp(1.25rem,2.15vw,1.65rem)}
  .services .flip-back p{font-size:1rem!important}
 }
-/* Let the content lead. Use the original portrait at a modest size, without
-   the former composite, large badge or illustrated labels. */
-.experience .exp-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;grid-template-areas:"heading heading" "intro photo" "list photo";gap:28px clamp(24px,5vw,68px);align-items:start}
-.experience .exp-heading{grid-area:heading;font-size:clamp(2.7rem,4.6vw,5rem);max-width:1000px;margin:0;line-height:1.04}
-.experience .exp-intro{grid-area:intro;max-width:780px;margin:0;text-align:left}
-.experience .exp-visual{grid-area:photo;width:100%;margin:0;justify-self:end;max-width:220px;aspect-ratio:4/5;overflow:hidden;border-radius:16px}
+/* Experience: an editorial introduction with a restrained founder byline.
+   The three engineering specialties form the second, full-width row. */
+.experience .exp-layout{display:block}
+.experience .exp-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,48px);align-items:center}
+.experience .exp-editorial{grid-column:span 2;min-width:0}
+.experience .exp-heading{font-size:clamp(2.65rem,4.25vw,4.45rem);max-width:900px;margin:0 0 24px;line-height:1.04}
+.experience .exp-intro{max-width:780px;margin:0;text-align:left}
+.experience .exp-visual{display:grid;gap:12px;width:100%;max-width:190px;margin:0;justify-self:start}
+.experience .exp-photo-frame{width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:12px}
 .experience .exp-portrait{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;transform:scale(1.8);transform-origin:50% 10%}
-.experience .exp-list{grid-area:list;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0}
-.experience .exp-list article{min-width:0;padding:22px 0 0;border-top:1px solid #c8cfd2;border-bottom:0}
+.experience figcaption{display:grid;gap:2px;color:var(--navy);line-height:1.4}
+.experience figcaption strong{font-size:1rem;font-weight:650}
+.experience figcaption span{font-size:.86rem;color:var(--muted);overflow-wrap:break-word}
+.experience .exp-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,48px);margin:clamp(32px,4.5vw,62px) 0 0;padding-top:26px;border-top:1px solid #b9c2c5}
+.experience .exp-list article{min-width:0;display:block;padding:0;border:0}
+.experience .exp-list h3{margin:0 0 8px;font-size:clamp(1.15rem,1.5vw,1.45rem);line-height:1.25}
+.experience .exp-list p{margin:0}
 @media (min-width:641px) and (max-width:1180px){
- .experience .exp-visual{max-width:180px}
-
  .section{padding-block:clamp(78px,10vw,124px)}
  .process.section{padding-block:clamp(130px,16vw,180px)}
- .experience .exp-layout{grid-template-columns:minmax(0,1fr) 180px;grid-template-areas:"heading heading" "intro photo" "list list";gap:24px}
+ .experience .exp-summary{grid-template-columns:minmax(0,1fr) 152px;gap:clamp(24px,4vw,48px)}
+ .experience .exp-editorial{grid-column:auto}
+ .experience .exp-heading{font-size:clamp(2.3rem,4.8vw,3.45rem);margin-bottom:18px}
+ .experience .exp-visual{max-width:152px;justify-self:end}
  .experience .exp-list{gap:20px}
- .experience .exp-list h3{font-size:1.25rem}
  .contact-grid{grid-template-columns:1fr;gap:36px}
 }
 @media(max-width:640px){
- .experience .exp-heading{font-size:clamp(2.1rem,9vw,3rem)}
- .experience .exp-layout{grid-template-columns:minmax(0,1fr) minmax(90px,112px);grid-template-areas:"heading heading" "intro photo" "list list";gap:22px 16px}
- .experience .exp-visual{max-width:112px}
- .experience .exp-list{grid-template-columns:1fr;gap:16px}
- .experience .exp-visual{border-radius:10px}
-}
-@media(max-width:360px){
- .experience .exp-layout{grid-template-columns:1fr;grid-template-areas:"heading" "intro" "photo" "list"}
- .experience .exp-visual{justify-self:start;max-width:108px}
+ .experience .exp-summary{display:flex;flex-direction:column;align-items:stretch;gap:22px}
+ .experience .exp-heading{font-size:clamp(2.1rem,9vw,3rem);margin-bottom:18px}
+ .experience .exp-visual{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;max-width:none}
+ .experience .exp-photo-frame{flex:0 0 96px;width:96px;border-radius:10px}
+ .experience figcaption strong{font-size:.95rem}
+ .experience figcaption span{font-size:.84rem}
+ .experience .exp-list{grid-template-columns:1fr;gap:0;margin-top:28px;padding-top:0}
+ .experience .exp-list article{padding:20px 0;border-bottom:1px solid #c8cfd2}
+ .experience .exp-list article:last-child{border-bottom:0;padding-bottom:0}
 }
 
 @media(max-width:640px){

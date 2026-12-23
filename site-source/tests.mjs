@@ -149,7 +149,8 @@ test("experience emphasizes content and uses a small original portrait",async()=
   const {dom,d}=await page(index,"https://arkaxeng.com/");
   const exp=d.querySelector("#experience .exp-layout");
   const portrait=exp.querySelector(".exp-portrait");
-  assert.equal(exp.firstElementChild.tagName,"H2");
+  assert.equal(exp.querySelector(".exp-editorial").firstElementChild.tagName,"H2");
+  assert.ok(exp.querySelector(".exp-summary figure figcaption").textContent.includes("Dariel Fuentes"));
   assert.equal(portrait.getAttribute("src"),"/experience/founder-portrait.jpg");
   assert.equal(portrait.getAttribute("width"),"1365");
   assert.equal(portrait.getAttribute("height"),"2048");
