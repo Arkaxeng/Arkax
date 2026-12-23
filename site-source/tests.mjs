@@ -159,3 +159,23 @@ test("experience emphasizes content and uses a small original portrait",async()=
   assert.equal(exp.querySelectorAll(".exp-list article").length,3);
   dom.window.close();
 });
+
+test("portfolio is bilingual, accessible, and linked from navigation and footer",async()=>{
+  for(const lang of ["en","es"]){
+    const {dom,d}=await page(index,"https://arkaxeng.com/?lang="+lang);
+    const section=d.querySelector("#projects");
+    const cards=section.querySelectorAll(".portfolio-group:not([aria-hidden]) .portfolio-card");
+    assert.equal(cards.length,4);
+    assert.equal(section.querySelectorAll(".portfolio-group[aria-hidden=true] .portfolio-card").length,4);
+    assert.ok(d.querySelector('header nav a[href="#projects"]'));
+    assert.ok(d.querySelector('.arkax-footer nav a[href="#projects"]'));
+    assert.equal(section.querySelector("h2").textContent,lang==="en"?"Selected projects.":"Proyectos seleccionados.");
+    assert.ok(section.querySelector(".portfolio-pause"));
+    const pause=section.querySelector(".portfolio-pause");
+    assert.equal(pause.getAttribute("aria-pressed"),"false");
+    pause.click();await pauseForPortfolio();
+    assert.equal(pause.getAttribute("aria-pressed"),"true");
+    dom.window.close();
+  }
+});
+const pauseForPortfolio=()=>new Promise(resolve=>setTimeout(resolve,60));

@@ -35,7 +35,7 @@ const html=(privacy)=>`<!doctype html>
 await writeFile(path.join(root,"index.html"),html(false));
 await writeFile(path.join(root,"privacy","index.html"),html(true));
 await rm(temp,{recursive:true,force:true});
-for(const [route,target] of Object.entries({about:"about",services:"services",contact:"contact",projects:"experience"})){
+for(const [route,target] of Object.entries({about:"about",services:"services",contact:"contact",projects:"projects"})){
   await mkdir(path.join(root,route),{recursive:true});
   await writeFile(path.join(root,route,"index.html"),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/#${target}"><title>ARKAX Engineering</title></head><body><a href="/#${target}">Continue to ARKAX Engineering</a></body></html>\n`);
 }

@@ -1,8 +1,8 @@
 type Lang = "en" | "es";
 
 const sections = {
- en: [["Home","home"],["Services","services"],["Experience","experience"],["About","about"],["Process","process"],["Contact","contact"]],
- es: [["Inicio","home"],["Servicios","services"],["Experiencia","experience"],["Nosotros","about"],["Proceso","process"],["Contacto","contact"]]
+ en: [["Home","home"],["Services","services"],["Portfolio","projects"],["Experience","experience"],["About","about"],["Process","process"],["Contact","contact"]],
+ es: [["Inicio","home"],["Servicios","services"],["Portafolio","projects"],["Experiencia","experience"],["Nosotros","about"],["Proceso","process"],["Contacto","contact"]]
 } as const;
 
 function SocialIcon({network}:{network:"LinkedIn"|"Facebook"|"Instagram"}){
