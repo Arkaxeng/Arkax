@@ -554,3 +554,8 @@ footer .brand-full>img{height:50px}
  .site-shell>header nav a{white-space:nowrap;font-size:clamp(.84rem,1.1vw,.88rem)}
  .site-shell>header .head-actions{flex-shrink:0;gap:12px}
 }
+
+/* Compact only the shared Portfolio–Experience transition; preserve all
+   card dimensions and the spacing at the other ends of these sections. */
+#projects.section{padding-bottom:clamp(24px,3.1vw,48px)}
+#experience.section{padding-top:clamp(36px,3.6vw,56px)}
