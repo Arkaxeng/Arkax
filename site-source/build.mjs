@@ -22,16 +22,14 @@ const insert=async (key,contents,ext)=>{
 const js=await insert("arkax",browser.outputFiles[0].contents,"js");
 const stylesheet=await insert("arkax",css.code,"css");
 const {default: server}=await import(pathToFileURL(path.join(temp,"render.cjs")));
-const title="Structural Engineering Services in Miami, FL | ARKAX Engineering";
-const description="Structural analysis, stair and guardrail engineering, steel connections, shoring, shop drawing review and project support in South Florida.";
 const prod="https://arkaxeng.com";
-const html=(privacy)=>`<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${privacy?"Privacy Policy | ARKAX Engineering":title}</title>
+const html=(privacy)=>{const {title,description}=server.pageMeta[privacy?"privacy":"home"].en;return `<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>
 <meta name="description" content="${description}"><link rel="canonical" href="${prod}${privacy?"/privacy/":"/"}">
-<meta property="og:title" content="ARKAX Engineering"><meta property="og:description" content="Structured Protection through Precise Engineering."><meta property="og:type" content="website"><meta property="og:url" content="${prod}${privacy?"/privacy/":"/"}"><meta property="og:image" content="${prod}/og-arkax.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:url" content="${prod}${privacy?"/privacy/":"/"}"><meta property="og:image" content="${prod}/og-arkax.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="/favicon.ico?v=arkax-wordmark3"><link rel="icon" type="image/png" sizes="64x64" href="/arkax-wordmark-tab.png?v=3"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=3"><link rel="stylesheet" href="${stylesheet}"><script defer src="${js}"></script></head>
 <body><div id="arkax-root">${server.render(privacy)}</div></body></html>
-`;
+`;};
 await writeFile(path.join(root,"index.html"),html(false));
 await writeFile(path.join(root,"privacy","index.html"),html(true));
 await rm(temp,{recursive:true,force:true});

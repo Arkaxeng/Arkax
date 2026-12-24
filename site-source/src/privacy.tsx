@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import SiteFooter from "./site-footer";
+import { applyPageMeta } from "./seo";
 
 type Lang = "en" | "es";
 
@@ -51,14 +52,15 @@ const policy = {
 export default function PrivacyPage(){
   const [lang,setLang]=useState<Lang>("en");
   useEffect(()=>{const value=new URLSearchParams(window.location.search).get("lang");setLang(value==="es"?"es":"en")},[]);
+  useEffect(()=>{applyPageMeta("privacy",lang)},[lang]);
   const t=policy[lang];
   return <main className="legal-page">
-    <header className="legal-header"><a className="legal-brand" href="/">ARKAX <small>ENGINEERING</small></a><button onClick={()=>setLang(lang==="en"?"es":"en")}>{t.language}</button></header>
+    <header className="legal-header"><a className="legal-brand" href={lang==="es"?"/?lang=es":"/"} aria-label={lang==="en"?"ARKAX Engineering — Home":"ARKAX Engineering — Inicio"}>ARKAX <small>ENGINEERING</small></a><button onClick={()=>setLang(lang==="en"?"es":"en")}>{t.language}</button></header>
     <article className="legal-document">
       <p className="eyebrow"><i/>ARKAX ENGINEERING LLC</p>
       <h1>{t.title}</h1><p className="legal-date">{t.updated}</p><p className="legal-intro">{t.intro}</p>
       {t.sections.map(([heading,body])=><section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}
-      <a className="button legal-return" href="/">← {t.home}</a>
+      <a className="button legal-return" href={lang==="es"?"/?lang=es":"/"}>← {t.home}</a>
     </article>
     <SiteFooter lang={lang}/>
   </main>

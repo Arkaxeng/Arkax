@@ -23,7 +23,7 @@ export default function SiteFooter({lang,onHome=false}:{lang:Lang,onHome?:boolea
  return <footer className="arkax-footer" id="site-footer">
   <div className="shell arkax-footer-grid">
    <div className="arkax-footer-brand">
-    <a href={sectionLink("home")} aria-label="ARKAX Engineering"><img src="/arkax-logo-header.png" alt="ARKAX Engineering"/></a>
+    <a href={sectionLink("home")} aria-label={en?"ARKAX Engineering — Home":"ARKAX Engineering — Inicio"}><img src="/arkax-logo-header.png" alt="ARKAX Engineering"/></a>
     <p>{en?"Structured protection through precise engineering.":"Protección estructural mediante ingeniería precisa."}</p>
     <p className="footer-region">{en?"South Florida · English & Español":"Sur de Florida · Español e inglés"}</p>
    </div>

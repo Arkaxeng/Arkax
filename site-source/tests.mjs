@@ -179,3 +179,50 @@ test("portfolio is bilingual, accessible, and linked from navigation and footer"
   }
 });
 const pauseForPortfolio=()=>new Promise(resolve=>setTimeout(resolve,60));
+
+test("page metadata and home links follow both languages, with current service descriptions",async()=>{
+  for(const [doc,url,privacyPage] of [[index,"https://arkaxeng.com/",false],[privacy,"https://arkaxeng.com/privacy/",true]]){
+    const {dom,d}=await page(doc,url);
+    const titleEn=d.title;
+    const desc=()=>d.querySelector('meta[name="description"]').content;
+    const descEn=desc();
+    assert.equal(d.documentElement.lang,"en");
+    assert.equal(d.querySelector('meta[property="og:title"]').content,titleEn);
+    if(!privacyPage){
+      assert.match(descEn,/additions, fences, gates, pergolas, canopies and railings/);
+      assert.doesNotMatch(descEn,/shoring|shop drawing/);
+    }
+    const toggle=privacyPage?d.querySelector(".legal-header button"):d.querySelector(".language button:last-child");
+    toggle.click();await pause();
+    assert.equal(d.documentElement.lang,"es");
+    assert.match(d.title,privacyPage?/Política de privacidad/:/Servicios de ingeniería estructural/);
+    assert.notEqual(desc(),descEn);
+    assert.equal(d.querySelector('meta[property="og:description"]').content,desc());
+    assert.match(d.querySelector(privacyPage?".legal-brand":".home-link").getAttribute("aria-label"),/Inicio/);
+    assert.match(d.querySelector(".arkax-footer-brand a").getAttribute("aria-label"),/Inicio/);
+    if(!privacyPage) assert.match(desc(),/ampliaciones, cercas, portones, pérgolas, cubiertas y barandas/);
+    (privacyPage?toggle:d.querySelector(".language button:first-child")).click();await pause();
+    assert.equal(d.title,titleEn);
+    assert.equal(desc(),descEn);
+    assert.equal(d.documentElement.lang,"en");
+    dom.window.close();
+  }
+});
+
+test("service cards expose one heading each and floating prompt is not a heading",async()=>{
+  for(const lang of ["en","es"]){
+    const {dom,d}=await page(index,"https://arkaxeng.com/?lang="+lang);
+    const cards=[...d.querySelectorAll("#services .flip-card")];
+    assert.equal(cards.length,8);
+    assert.equal(d.querySelectorAll("#services h3").length,8);
+    for(const card of cards){
+      assert.equal(card.querySelectorAll("h3").length,1);
+      assert.equal(card.querySelector("h3").textContent,card.querySelector(".flip-title").textContent);
+      assert.equal(card.querySelector(".flip-title").getAttribute("aria-hidden"),"true");
+    }
+    assert.equal(d.querySelector(".floating h2"),null);
+    assert.ok(d.querySelector(".floating .float-title"));
+    assert.equal(d.querySelector(".header-quote").getAttribute("aria-label"),lang==="en"?"Request a Quote":"Solicitar cotización");
+    dom.window.close();
+  }
+});
