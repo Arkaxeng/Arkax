@@ -13,7 +13,7 @@ function SocialIcon({network}:{network:"LinkedIn"|"Facebook"|"Instagram"}){
 
 const social = [
  ["LinkedIn","https://www.linkedin.com/company/arkaxengineering/"],
- ["Facebook","https://www.facebook.com/ArkaxEngineerig"],
+ ["Facebook","https://www.facebook.com/ArkaxEngineering/"],
  ["Instagram","https://www.instagram.com/arkaxeng/"]
 ] as const;
 

@@ -103,7 +103,7 @@ test("optional inquiry details toggle without clearing checked fields",async()=>
   assert.deepEqual(errors,[]); dom.window.close();
 });
 test("both pages include the official social profiles and bilingual sitemap",async()=>{
-  const urls=["https://www.linkedin.com/company/arkaxengineering/","https://www.facebook.com/ArkaxEngineerig","https://www.instagram.com/arkaxeng/"];
+  const urls=["https://www.linkedin.com/company/arkaxengineering/","https://www.facebook.com/ArkaxEngineering/","https://www.instagram.com/arkaxeng/"];
   for(const [doc,url] of [[index,"https://arkaxeng.com/?lang=es"],[privacy,"https://arkaxeng.com/privacy/?lang=es"]]){
     const {dom,d,errors}=await page(doc,url); const footer=d.querySelector(".arkax-footer");
     assert.ok(footer);
